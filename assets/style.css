@@ -1,0 +1,229 @@
+:root {
+  --paper: #faf7f2;
+  --card: #fffdfa;
+  --ink: #2f2a25;
+  --soft: #6b625a;
+  --faint: #978d84;
+  --line: #e6ddd1;
+  --accent: #a88b5f;
+  --accent-ink: #77603f;
+  --tint: #f2ebe0;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "EB Garamond", Georgia, "Times New Roman", serif;
+  --arabic-display: "Amiri", "Noto Naskh Arabic", serif;
+  --arabic-body: "Noto Naskh Arabic", "Amiri", serif;
+}
+
+html[lang="ar"] {
+  --display: var(--arabic-display);
+  --body: var(--arabic-body);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+html[lang="ar"] body { font-size: 19px; line-height: 1.95; }
+
+.page { max-width: 560px; margin: 0 auto; padding: 0 22px 72px; }
+
+[lang="ar"] { font-family: var(--arabic-body); }
+[lang="en"] { font-family: var(--body); }
+html[lang="ar"] [lang="en"] { font-family: "EB Garamond", Georgia, serif; }
+
+/* Language switch */
+.lang { display: flex; justify-content: flex-end; padding: 18px 0 0; }
+.lang a {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--accent-ink);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 18px;
+}
+.lang a:active { background: var(--tint); }
+
+/* Cover */
+.cover { text-align: center; padding: 26px 0 4px; }
+.portrait {
+  width: min(60vw, 236px);
+  aspect-ratio: 4 / 5;
+  margin: 10px auto 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--tint);
+  outline: 1px solid var(--accent);
+  outline-offset: 9px;
+  display: grid;
+  place-items: center;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait .initials {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 64px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 0 0 8px;
+}
+html[lang="ar"] .eyebrow { letter-spacing: 0; text-transform: none; font-size: 17px; }
+
+.name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(44px, 12vw, 58px);
+  line-height: 1.08;
+  margin: 0 0 8px;
+}
+html[lang="ar"] .name { font-weight: 400; line-height: 1.4; }
+
+.alt-name { font-size: 26px; line-height: 1.5; color: var(--soft); margin: 0 0 12px; }
+.alt-name[lang="ar"] { font-family: "Amiri", serif; }
+.alt-name[lang="en"] { font-family: "Cormorant Garamond", Georgia, serif; font-size: 27px; }
+
+.years { font-size: 20px; letter-spacing: 0.14em; color: var(--accent-ink); margin: 0; }
+html[lang="ar"] .years { letter-spacing: 0.04em; font-size: 22px; }
+
+/* His saying */
+.saying { text-align: center; margin: 44px 0 0; }
+.saying blockquote { margin: 0; }
+.saying .main {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 29px;
+  line-height: 1.35;
+  margin: 0;
+}
+html[lang="ar"] .saying .main { font-style: normal; font-weight: 400; font-size: 31px; line-height: 1.7; }
+.saying .second { font-size: 22px; color: var(--soft); margin: 10px 0 0; }
+.saying .second[lang="ar"] { font-family: "Amiri", serif; font-size: 25px; }
+.saying .second[lang="en"] { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; }
+
+/* Ornament between sections */
+.rule { display: flex; align-items: center; gap: 14px; margin: 44px auto; max-width: 180px; }
+.rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.rule span { width: 7px; height: 7px; transform: rotate(45deg); border: 1px solid var(--accent); }
+
+/* Sections */
+h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 31px;
+  line-height: 1.2;
+  text-align: center;
+  margin: 0 0 18px;
+}
+html[lang="ar"] h2 { font-weight: 700; font-size: 27px; line-height: 1.5; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.card h2 { margin-bottom: 12px; }
+.when { font-size: 22px; line-height: 1.5; margin: 0 0 14px; }
+.where { color: var(--soft); margin: 0 0 22px; }
+.where [dir="ltr"] { unicode-bidi: isolate; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  background: transparent;
+  text-decoration: none;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.button:active { background: var(--tint); }
+
+/* Programme */
+.programme { list-style: none; margin: 0; padding: 0; }
+.programme li { padding: 15px 0; border-top: 1px solid var(--line); text-align: center; }
+.programme li:last-child { border-bottom: 1px solid var(--line); }
+.programme .sub { display: block; font-size: 16px; line-height: 1.5; color: var(--soft); margin-top: 3px; }
+
+/* Song and verses */
+.verse { margin: 18px 0 24px; }
+.verse p {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 0;
+}
+html[lang="ar"] .verse p { font-style: normal; font-family: "Amiri", serif; font-size: 25px; line-height: 1.8; }
+.verse cite {
+  display: block;
+  font-style: normal;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-top: 10px;
+}
+html[lang="ar"] .verse cite { letter-spacing: 0; text-transform: none; font-size: 17px; }
+.based-on { font-size: 16px; color: var(--soft); margin: 0; }
+
+/* His life */
+.life p { margin: 0 0 16px; }
+.life p:last-child { margin-bottom: 0; }
+
+/* Family */
+.family { margin: 0; text-align: center; }
+.family dt {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 22px 0 2px;
+}
+.family dt:first-child { margin-top: 0; }
+.family dd { margin: 0; font-size: 22px; line-height: 1.5; }
+html[lang="ar"] .family dt { letter-spacing: 0; text-transform: none; font-size: 17px; }
+html[lang="ar"] .family dd { font-size: 21px; line-height: 1.8; }
+
+/* Photos */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; background: var(--tint); }
+.gallery img.wide { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+
+/* Thank you */
+.thanks { text-align: center; }
+.thanks p { margin: 0 0 16px; }
+.signoff { font-family: var(--display); font-style: italic; font-size: 24px; margin-top: 8px; }
+html[lang="ar"] .signoff { font-style: normal; font-size: 23px; }
+
+footer { text-align: center; color: var(--faint); font-size: 15px; margin-top: 60px; }
+footer a { color: var(--accent-ink); }
+
+/* Chooser page */
+.chooser { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px 22px; }
+.chooser .choices { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.chooser .button { min-width: 140px; font-size: 19px; }
+
+.center { text-align: center; }
+h2, .name, .where, .when, .verse p, .saying .main, .family dd, .thanks p, .programme li { text-wrap: balance; }
